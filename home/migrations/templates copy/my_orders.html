@@ -1,0 +1,103 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>My Orders 📦</h1>
+
+    <div class="product-container">
+
+        {% for order in orders %}
+
+        <div class="product-card">
+
+            <h3>Order #{{ order.id }}</h3>
+
+            <p>
+                Date: {{ order.order_date|date:"d M Y" }}
+            </p>
+
+            <p>
+                Customer: {{ order.customer_name }}
+            </p>
+
+            <h4>Total: ₹{{ order.total_amount }}</h4>
+
+            <p>
+                Status: <strong>{{ order.status }}</strong>
+            </p>
+
+            <a href="{% url 'order_tracking' order.id %}">
+                Track My Order 🚚
+            </a>
+            <p>Status: <strong>{{ order.status }}</strong></p>
+
+{% if order.status == 'Confirmed' %}
+    <p>Your order has been confirmed! ✅</p>
+{% elif order.status == 'Shipped' %}
+    <p>Your order has been shipped! 🚚</p>
+{% elif order.status == 'Delivered' %}
+    <p>Your order has been delivered! 🎉</p>
+{% elif order.status == 'Cancelled' %}
+    <p>Order Cancelled ❌</p>
+{% endif %}
+
+{% if order.status == 'Pending' or order.status == 'Confirmed' %}
+    <form method="POST" action="{% url 'cancel_order' order.id %}">
+        {% csrf_token %}
+        <button type="submit">Cancel Order</button>
+    </form>
+{% endif %}
+            <br><br>
+
+            <a href="{% url 'order_details' order.id %}">
+                View Order Details
+            </a>
+
+            {% if order.status == 'Pending' or order.status == 'Confirmed' %}
+
+                <form method="POST"
+                      action="{% url 'cancel_order' order.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Cancel Order</button>
+                </form>
+
+            {% elif order.status == 'Cancelled' %}
+
+                <p>Order Cancelled ❌</p>
+
+            {% elif order.status == 'Confirmed' %}
+
+                <p>Your order has been confirmed! ✅</p>
+
+            {% elif order.status == 'Shipped' %}
+
+                <p>Your order has been shipped! 🚚</p>
+
+            {% elif order.status == 'Delivered' %}
+
+                <p>Your order has been delivered! 🎉</p>
+
+            {% endif %}
+
+        </div>
+
+        {% empty %}
+
+        <h2>You haven't placed any orders yet!</h2>
+
+        <a href="{% url 'product' %}">
+            Explore Products
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

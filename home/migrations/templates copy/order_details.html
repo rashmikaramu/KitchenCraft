@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}Order Details{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>Order Details</h1>
+
+    <h2>Order #{{ order.id }}</h2>
+
+    <p>Date: {{ order.created_at|date:"d M Y, h:i A" }}</p>
+
+    <p>Status: {{ order.status }}</p>
+
+    <h2>Delivery Information</h2>
+
+    <p>{{ order.customer_name }}</p>
+
+    <p>{{ order.phone }}</p>
+
+    <p>{{ order.address }}</p>
+
+    <p>{{ order.city }} - {{ order.pincode }}</p>
+
+    <h2>Ordered Products</h2>
+
+    {% for item in order.items.all %}
+
+        <div class="product-card">
+
+            <h3>{{ item.product.name }}</h3>
+
+            <p>Price: ₹{{ item.price }}</p>
+
+            <p>Quantity: {{ item.quantity }}</p>
+
+            <p>Subtotal: ₹{% widthratio item.price 1 item.quantity %}</p>
+
+        </div>
+
+    {% endfor %}
+
+    <h2>Total Amount: ₹{{ order.total_amount }}</h2>
+
+    <a href="{% url 'my_orders' %}">
+        Back to My Orders
+    </a>
+
+</section>
+
+{% endblock %}

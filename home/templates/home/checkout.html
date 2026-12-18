@@ -1,0 +1,100 @@
+
+{% extends "home/base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>Checkout</h1>
+
+    <h2>Delivery Details</h2>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="POST" action="{% url 'place_order' %}">
+
+        {% csrf_token %}
+
+        <input type="text"
+               name="customer_name"
+               placeholder="Customer Name"
+               required>
+
+        <br><br>
+
+        <input type="tel"
+               name="phone"
+               placeholder="10 Digit Phone Number"
+               maxlength="10"
+               pattern="[0-9]{10}"
+               required>
+
+        <br><br>
+
+        <textarea name="address"
+                  placeholder="Delivery Address"
+                  required></textarea>
+
+        <br><br>
+
+        <input type="text"
+               name="city"
+               placeholder="City"
+               required>
+
+        <br><br>
+
+        <input type="text"
+               name="pincode"
+               placeholder="6 Digit Pincode"
+               maxlength="6"
+               pattern="[0-9]{6}"
+               required>
+
+        <br><br>
+
+        <h2>Payment Method</h2>
+
+        <label>
+            <input type="radio"
+                   name="payment_method"
+                   value="Cash on Delivery"
+                   required>
+            Cash on Delivery (COD)
+        </label>
+
+        <br><br>
+
+        <h2>Order Summary</h2>
+
+        {% for item in cart_items %}
+
+            <p>
+                {{ item.product.name }}
+                × {{ item.quantity }}
+                = ₹{{ item.subtotal }}
+            </p>
+
+        {% empty %}
+
+            <p>No items in cart.</p>
+
+        {% endfor %}
+
+        <h2>Total: ₹{{ total }}</h2>
+
+        <button type="submit">
+            Place Order
+        </button>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,96 @@
+
+{% extends "home/base.html" %}
+
+{% block title %}My Orders{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>My Orders 📦</h1>
+
+    <div class="product-container">
+
+        {% for order in orders %}
+
+        <div class="product-card">
+
+            <h3>Order #{{ order.id }}</h3>
+
+            <p>Date: {{ order.order_date|date:"d M Y" }}</p>
+
+            <p>Customer: {{ order.customer_name }}</p>
+
+            <h4>Total: ₹{{ order.total_amount }}</h4>
+
+            <p>
+                Status: <strong>{{ order.status }}</strong>
+            </p>
+
+            <a href="{% url 'order_tracking' order.id %}">
+                Track My Order 🚚
+            </a>
+
+            {% if order.status == 'Confirmed' %}
+                <p>Your order has been confirmed! ✅</p>
+
+            {% elif order.status == 'Shipped' %}
+                <p>Your order has been shipped! 🚚</p>
+
+            {% elif order.status == 'Delivered' %}
+                <p>Your order has been delivered! 🎉</p>
+
+            {% elif order.status == 'Cancelled' %}
+                <p>Order Cancelled ❌</p>
+            {% endif %}
+
+            <br>
+
+            <a href="{% url 'order_details' order.id %}">
+                View Order Details
+            </a>
+
+            {% if order.status == 'Pending' or order.status == 'Confirmed' %}
+
+                <form method="POST"
+                      action="{% url 'cancel_order' order.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Cancel Order</button>
+                </form>
+
+            {% endif %}
+
+        </div>
+        {% if order.status == 'Delivered' %}
+
+    <div class="return-order-section">
+        <h4>Return / Replacement</h4>
+
+        {% for item in order.items.all %}
+
+            <p>{{ item.product.name }}</p>
+
+            <a href="{% url 'return_replacement' item.id %}"
+               class="return-btn">
+                Return / Replace Product
+            </a>
+
+        {% endfor %}
+    </div>
+
+{% endif %}
+        {% empty %}
+
+        <h2>You haven't placed any orders yet!</h2>
+
+        <a href="{% url 'product' %}">
+            Explore Products
+        </a>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

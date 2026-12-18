@@ -1,0 +1,120 @@
+
+{% extends "home/base.html" %}
+{% load static %}
+
+{% block title %}AI Image Search | KitchenCraft{% endblock %}
+
+{% block content %}
+
+<link rel="stylesheet" href="{% static 'home/css/image_search.css' %}">
+
+<section class="ai-search-section">
+
+    <div class="ai-search-heading">
+        <span class="ai-tag">SMART SHOPPING</span>
+        <h1>AI Image Based Product Search</h1>
+        <p>Upload a product image and find similar products from KitchenCraft.</p>
+    </div>
+
+    <div class="upload-card">
+
+        <div class="upload-icon">📸</div>
+
+        <h2>Search With Your Image</h2>
+        <p>Choose a product image from your device.</p>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            {% csrf_token %}
+
+            <label for="productImage" class="upload-label">
+                Choose Product Image
+            </label>
+
+            <input type="file"
+                   id="productImage"
+                   name="product_image"
+                   accept="image/*"
+                   required>
+
+            <p id="fileName">No image selected</p>
+
+            <button type="submit">
+                Search Products
+            </button>
+
+        </form>
+
+        {% if error %}
+            <p class="search-error">{{ error }}</p>
+        {% endif %}
+
+    </div>
+
+    {% if uploaded_filename %}
+
+        <div class="search-heading">
+            <h2>Similar Products</h2>
+            <p>Results based on your uploaded image.</p>
+        </div>
+
+        {% if matched_products %}
+
+            <div class="ai-product-grid">
+
+                {% for item in matched_products %}
+
+                    <div class="ai-product-card">
+
+                        <img src="{{ item.product.image.url }}"
+                             alt="{{ item.product.name }}">
+
+                        <div class="ai-product-info">
+
+                            <h3>{{ item.product.name }}</h3>
+
+                            <p>{{ item.product.category }}</p>
+
+                            <h4>₹{{ item.product.price }}</h4>
+
+                            <span class="similarity">
+                                {{ item.similarity }}% visual similarity
+                            </span>
+
+                            <a href="{% url 'product_details' item.product.id %}">
+                                View Product
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="no-results">
+                <h3>No Similar Products Found</h3>
+                <p>Try uploading another image.</p>
+            </div>
+
+        {% endif %}
+
+    {% endif %}
+
+</section>
+
+<script>
+const imageInput = document.getElementById("productImage");
+const fileName = document.getElementById("fileName");
+
+imageInput.addEventListener("change", function() {
+    if (this.files.length > 0) {
+        fileName.textContent = this.files[0].name;
+    }
+});
+</script>
+
+{% endblock %}

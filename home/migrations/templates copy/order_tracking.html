@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="tracking-container">
+
+    <h2 class="tracking-title">🚚 Track Your Order</h2>
+
+    <p class="tracking-subtitle">
+        Follow your order journey with Rashmika Enterprises
+    </p>
+
+    <div class="order-info">
+        <p><strong>Order ID:</strong> #{{ order.id }}</p>
+
+        <p><strong>Customer:</strong>
+            {{ order.customer_name }}
+        </p>
+
+        <p><strong>Order Date:</strong>
+            {{ order.order_date|date:"d M Y" }}
+        </p>
+
+        <p><strong>Total Amount:</strong>
+            ₹{{ order.total_amount }}
+        </p>
+    </div>
+
+    <h3>Order Status</h3>
+
+    <div class="timeline">
+
+        <div class="step completed">
+            <h3>✓ Order Placed</h3>
+            <p>Your order has been successfully placed.</p>
+        </div>
+
+        <div class="step {% if order.status == 'Confirmed' or order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+            <h3>Order Confirmed</h3>
+            <p>Your order has been confirmed.</p>
+        </div>
+
+        <div class="step {% if order.status == 'Processing' or order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+            <h3>Processing</h3>
+            <p>Your products are being prepared.</p>
+        </div>
+
+        <div class="step {% if order.status == 'Shipped' or order.status == 'Delivered' %}completed{% endif %}">
+            <h3>Shipped</h3>
+            <p>Your order is on the way.</p>
+        </div>
+
+        <div class="step {% if order.status == 'Delivered' %}completed{% endif %}">
+            <h3>Delivered</h3>
+            <p>Your order has been delivered.</p>
+        </div>
+
+    </div>
+
+    <div class="tracking-status">
+        Current Status: {{ order.status }}
+    </div>
+
+    <a href="{% url 'my_orders' %}" class="back-btn">
+        ← Back to My Orders
+    </a>
+
+</div>
+
+{% endblock %}

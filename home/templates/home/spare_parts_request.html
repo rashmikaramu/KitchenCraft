@@ -1,0 +1,45 @@
+
+{% extends "home/base.html" %}
+
+{% block content %}
+
+<div class="spare-request-container">
+
+    <h2>Spare Parts Request</h2>
+
+    <p>Product: <strong>{{ product.name }}</strong></p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Spare Part Name</label>
+        <input
+            type="text"
+            name="part_name"
+            placeholder="Example: Handle, Screws"
+            required
+        >
+
+        <label>Description</label>
+        <textarea
+            name="description"
+            placeholder="Describe the spare part you need"
+            required
+        ></textarea>
+
+        <label>Quantity</label>
+        <input
+            type="number"
+            name="quantity"
+            min="1"
+            value="1"
+            required
+        >
+
+        <button type="submit">Submit Request</button>
+
+    </form>
+
+</div>
+
+{% endblock %}

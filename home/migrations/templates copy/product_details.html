@@ -1,0 +1,137 @@
+
+{% extends "base.html" %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block content %}
+
+<section class="product-details">
+
+    <div class="details-image">
+
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        {% endif %}
+
+    </div>
+
+    <div class="details-info">
+
+        <h1>{{ product.name }}</h1>
+
+        <p>Category: {{ product.category }}</p>
+
+        <h2>₹{{ product.price }}</h2>
+
+        <p>{{ product.description }}</p>
+
+        <p>Available Stock: {{ product.stock }}</p>
+
+        {% if product.stock > 0 %}
+
+
+            <a href="{% url 'add_to_cart' product.id %}">
+                <button>Add to Cart</button>
+            </a>
+
+            <a href="{% url 'custom_request' product.id %}">
+            <button type="button">Customize This Product ✨</button>
+            </a>
+
+        {% else %}
+
+            <p>Currently Out of Stock</p>
+
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'product' %}">Back to Products</a>
+
+    </div>
+
+</section>
+
+
+<!-- CUSTOMER REVIEWS -->
+
+<section class="reviews-section">
+
+    <h2>Customer Reviews ⭐</h2>
+
+    {% if user.is_authenticated %}
+
+        <div class="review-form">
+
+            <h3>Write Your Review</h3>
+
+            <form method="POST" action="{% url 'add_review' product.id %}">
+
+                {% csrf_token %}
+
+                <label>Your Rating</label>
+
+                <select name="rating" required>
+                    <option value="">Select Rating</option>
+                    <option value="5">⭐⭐⭐⭐⭐ - Excellent</option>
+                    <option value="4">⭐⭐⭐⭐ - Very Good</option>
+                    <option value="3">⭐⭐⭐ - Good</option>
+                    <option value="2">⭐⭐ - Average</option>
+                    <option value="1">⭐ - Poor</option>
+                </select>
+
+                <label>Your Comment</label>
+
+                <textarea name="comment"
+                    placeholder="Share your experience..."
+                    rows="4"
+                    required></textarea>
+
+                <button type="submit">Submit Review</button>
+
+            </form>
+
+        </div>
+
+    {% else %}
+
+        <p>Please <a href="{% url 'login' %}">Login</a> to write a review.</p>
+
+    {% endif %}
+
+
+    <div class="reviews-list">
+
+        <h3>What Customers Say</h3>
+
+        {% for review in product.reviews.all %}
+
+            <div class="review-card">
+
+                <h4>{{ review.user.username }}</h4>
+
+                <p class="review-stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= review.rating %}
+                            ⭐
+                        {% endif %}
+                    {% endfor %}
+                </p>
+
+                <p>{{ review.comment }}</p>
+
+                <small>{{ review.created_at|date:"d M Y" }}</small>
+
+            </div>
+
+        {% empty %}
+
+            <p>No reviews yet. Be the first to review!</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

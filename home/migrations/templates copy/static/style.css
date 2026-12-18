@@ -1,0 +1,319 @@
+
+/* =================================
+   KITCHENCRAFT - MODERN WEBSITE CSS
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #a34f24;
+    --secondary: #d98245;
+    --dark: #252525;
+    --light: #fffaf5;
+    --white: #ffffff;
+    --gray: #777;
+    --shadow: 0 8px 25px rgba(0,0,0,0.08);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #faf8f5;
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* NAVBAR */
+
+nav, .navbar {
+    background: var(--white);
+    padding: 16px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar a, nav a {
+    color: var(--dark);
+    text-decoration: none;
+    font-weight: 500;
+    margin: 0 10px;
+    transition: 0.3s;
+}
+
+.navbar a:hover, nav a:hover {
+    color: var(--primary);
+}
+
+/* SEARCH BAR */
+
+input[type="search"],
+.navbar input {
+    padding: 11px 16px;
+    border: 1px solid #ddd;
+    border-radius: 25px;
+    outline: none;
+    transition: 0.3s;
+}
+
+input[type="search"]:focus,
+.navbar input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(163,79,36,0.12);
+}
+
+/* BUTTONS */
+
+button, .btn {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+button:hover, .btn:hover {
+    background: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(163,79,36,0.25);
+}
+
+/* PRODUCT GRID */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* PRODUCT CARDS */
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: 0.35s ease;
+    border: 1px solid #eee;
+}
+
+.product-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.13);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.product-card:hover img {
+    transform: scale(1.06);
+}
+
+.product-card h3 {
+    color: var(--dark);
+    padding: 12px 15px 4px;
+}
+
+.product-card p {
+    color: var(--gray);
+    padding: 4px 15px;
+}
+
+.product-card button {
+    margin: 12px 15px 18px;
+}
+
+/* HEADINGS */
+
+h1, h2, h3 {
+    font-weight: 700;
+}
+
+h1 {
+    color: var(--primary);
+}
+
+/* FORMS */
+
+form {
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-family: inherit;
+    outline: none;
+    transition: 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(163,79,36,0.1);
+}
+
+/* CONTENT CONTAINER */
+
+.container {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+}
+
+/* TABLES */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+}
+
+th {
+    background: var(--primary);
+    color: white;
+    padding: 15px;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+tr:hover {
+    background: #fff5ed;
+}
+
+/* ALERT MESSAGES */
+
+.alert, .messages {
+    padding: 15px;
+    margin: 15px auto;
+    border-radius: 8px;
+    background: #fff0df;
+    color: #85451f;
+}
+
+/* FOOTER */
+
+footer {
+    background: #252525;
+    color: white;
+    padding: 35px 20px;
+    text-align: center;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #e9a36e;
+    text-decoration: none;
+}
+
+/* WISHLIST */
+
+.wishlist-btn {
+    color: #e74c3c;
+    background: transparent;
+    font-size: 22px;
+}
+
+.wishlist-btn:hover {
+    transform: scale(1.2);
+    background: transparent;
+}
+
+/* ORDER STATUS */
+
+.status {
+    padding: 6px 15px;
+    border-radius: 20px;
+    background: #e8f5e9;
+    color: #2e7d32;
+    display: inline-block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* ANIMATION */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container, .product-card {
+    animation: fadeIn 0.6s ease;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 768px) {
+
+    nav, .navbar {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar a, nav a {
+        margin: 5px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 12px;
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 150px;
+    }
+
+    .container {
+        width: 95%;
+    }
+
+    table {
+        font-size: 12px;
+    }
+}
+
+@media(max-width: 420px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,61 @@
+
+{% extends "base.html" %}
+
+{% block title %}Our Products{% endblock %}
+
+{% block content %}
+
+<section class="product-hero">
+    <h1>Our Products</h1>
+    <p>Explore Our Kitchen Products</p>
+</section>
+
+<section class="products">
+
+    <h2>Total Products: {{ products|length }}</h2>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+
+            <a href="{% url 'product_details' product.id %}">
+                View Details
+            </a>
+
+            <p>{{ product.description }}</p>
+
+            <h4>₹{{ product.price }}</h4>
+
+            <p>Stock: {{ product.stock }}</p>
+
+            <!-- CUSTOMIZE PRODUCT -->
+            <a href="{% url 'custom_request' product.id %}">
+                <button type="button">Customize Product</button>
+            </a>
+
+            <!-- ADD TO CART -->
+            <a href="{% url 'add_to_cart' product.id %}">
+                <button type="button">Add to Cart</button>
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <h2>No Products Found!</h2>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,177 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Rashmika Enterprises{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}?v=31">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+
+    <a href="{% url 'home' %}" class="logo">
+        RASHMIKA <span>ENTERPRISES</span>
+    </a>
+
+    <nav class="nav-links">
+
+        <a href="{% url 'home' %}">Home</a>
+
+        <a href="{% url 'about' %}">About</a>
+
+        <a href="{% url 'product' %}">Products</a>
+
+        {% if user.is_authenticated %}
+
+            <a href="{% url 'my_orders' %}">My Orders</a>
+
+            <a href="{% url 'wishlist' %}">My Wishlist</a>
+            <a href="{% url 'image_search' %}" class="nav-link">
+            <a href="{% url 'image_search' %}" class="nav-link"><i class="fas fa-camera"></i> AI Image Search</a>
+            <a href="{% url 'cart' %}">My Cart</a>
+
+            <a href="{% url 'logout' %}">Logout</a>
+
+            <a href="{% url 'my_warranties' %}">My Warranty</a>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">Customer Login</a>
+
+            <a href="{% url 'register' %}">Register</a>
+
+        {% endif %}
+
+    </nav>
+
+
+    <!-- SEARCH -->
+    <form method="GET"
+          action="{% url 'product' %}"
+          class="navbar-search">
+
+        <input
+            type="search"
+            name="search"
+            placeholder="Search products..."
+            value="{{ request.GET.search|default:'' }}"
+        >
+
+        <button type="submit">Search</button>
+
+    </form>
+
+
+    <!-- NOTIFICATION BELL -->
+    {% if user.is_authenticated %}
+
+    <div class="notification-bell" data-order-notifications>
+
+        <button type="button"
+                data-notification-toggle
+                aria-expanded="false"
+                aria-label="Order notifications">
+
+            🔔
+
+            <span class="notification-count"
+                  data-notification-count
+                  hidden>0</span>
+
+        </button>
+
+        <div class="notification-panel"
+             data-notification-panel
+             hidden>
+
+            <h3>Order Notifications</h3>
+
+            <button type="button" data-mark-all-read>
+                Mark all as read
+            </button>
+
+            <div data-notification-list>
+                <p>No new notifications</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</header>
+
+
+<!-- DJANGO MESSAGES -->
+{% if messages %}
+
+    <div class="container messages">
+
+        {% for message in messages %}
+
+            <div class="alert">
+                {{ message }}
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% endif %}
+
+
+<!-- MAIN PAGE CONTENT -->
+<main>
+
+    {% block content %}
+    {% endblock %}
+
+</main>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="footer-content">
+
+        <h3>Rashmika Enterprises</h3>
+
+        <p>Quality Kitchen Products & Customized Metal Works</p>
+
+        <p>Durable products for your everyday needs.</p>
+
+        <p>© 2026 Rashmika Enterprises. All Rights Reserved.</p>
+
+    </div>
+
+</footer>
+
+
+<!-- NOTIFICATION API URLS -->
+{% if user.is_authenticated %}
+
+<script>
+    window.KITCHENCRAFT_NOTIFICATIONS_URL =
+        "{% url 'order_notifications_api' %}";
+
+    window.KITCHENCRAFT_MARK_READ_URL =
+        "{% url 'mark_order_notifications_read' %}";
+</script>
+
+{% endif %}
+
+
+<!-- JAVASCRIPT -->
+<script src="{% static 'home/js/order_notifications.js' %}?v=2" defer></script>
+
+</body>
+</html>

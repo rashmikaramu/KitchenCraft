@@ -1,0 +1,38 @@
+{% extends "home/base.html" %}
+
+{% block title %}Customize Product{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>Customize Your Product ✨</h1>
+
+    <h3>{{ product.name }}</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        {% csrf_token %}
+
+        <label>Required Size</label>
+        <input type="text" name="required_size"
+               placeholder="Example: 12 inch" required>
+
+        <label>Design Details</label>
+        <textarea name="design_details"
+                  placeholder="Describe your required design..."
+                  required></textarea>
+
+        <label>Upload Reference Image (Optional)</label>
+        <input type="file" name="reference_image" accept="image/*">
+
+        <label>Quantity</label>
+        <input type="number" name="quantity" min="1" value="1" required>
+
+        <button type="submit">Submit Custom Request</button>
+
+    </form>
+
+</section>
+
+{% endblock %}

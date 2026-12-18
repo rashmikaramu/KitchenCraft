@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Rashmika Enterprises{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<header>
+    <h2>RASHMIKA <span>ENTERPRISES</span></h2>
+
+<nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'about' %}">About</a>
+    <a href="{% url 'product' %}">Products</a>
+
+   {% if user.is_authenticated %}
+
+    <a href="{% url 'my_orders' %}">My Orders</a>
+    <a href="{% url 'wishlist' %}">My Wishlist</a>
+    <a href="{% url 'logout' %}">Logout</a>
+
+{% else %}
+
+    <a href="{% url 'login' %}">Customer Login</a>
+    <a href="{% url 'register' %}">Register</a>
+
+{% endif %}
+    <form method="GET" action="{% url 'product' %}" class="navbar-search">
+        <input type="search" name="search" placeholder="Search products...">
+        <button type="submit">🔍</button>
+    </form>
+</nav>
+
+
+</header>
+
+{% block content %}
+{% endblock %}
+
+<footer>
+    <h3>Rashmika Enterprises</h3>
+    <p>Quality Kitchen Products & Metal Works</p>
+    <p>© 2026 All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

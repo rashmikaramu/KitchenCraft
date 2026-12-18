@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gallery</title>
+</head>
+<body>
+
+<h1>Our Gallery</h1>
+
+{% for item in chocolates %}
+    <img src="{{ item.image.url }}" width="200" height="200">
+{% empty %}
+    <p>No Images Available</p>
+{% endfor %}
+
+</body>
+</html>

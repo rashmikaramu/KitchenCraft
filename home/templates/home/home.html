@@ -1,0 +1,33 @@
+{% extends "home/base.html" %}
+
+{% block content %}
+
+<section class="home-hero">
+    <div class="home-content">
+
+        <p class="home-tagline">CRAFTED WITH EXCELLENCE</p>
+
+        <h1>
+            Timeless Craftsmanship.<br>
+            <span>Modern Living.</span>
+        </h1>
+
+        <p class="home-description">
+            Discover quality kitchen products and customized
+            metal craftsmanship designed for everyday living.
+        </p>
+
+        <div class="home-buttons">
+            <a href="{% url 'product' %}" class="home-btn">
+                Explore Collection
+            </a>
+
+            <a href="{% url 'about' %}" class="home-outline-btn">
+                Discover Our Story
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

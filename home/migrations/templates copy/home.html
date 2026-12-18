@@ -1,0 +1,43 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Rashmika Enterprises{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Welcome to Rashmika Enterprises</h1>
+
+        <p>
+            Quality Kitchen Products and Customized Metal Works
+        </p>
+        <a href="{% url 'product' %}" class="btn">
+    Explore Products
+        </a>
+       
+    </div>
+</section> 
+
+<section class="welcome">
+    <h2>Welcome to Our Company</h2>
+
+    <p>
+        We provide durable and high-quality kitchen products
+        designed for everyday cooking needs.
+    </p>
+</section>
+
+<section>
+    <div class="auth-links">
+    {% if user.is_authenticated %}
+        <span>Welcome, {{ user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+    </div>
+</section>
+{% endblock %}

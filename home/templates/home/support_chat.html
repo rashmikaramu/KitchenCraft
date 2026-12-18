@@ -1,0 +1,106 @@
+
+{% extends "home/base.html" %}
+
+{% block title %}Customer Support | KitchenCraft{% endblock %}
+
+{% block content %}
+
+<section class="support-container">
+
+    <div class="support-header">
+        <h1>Customer Support</h1>
+        <p>We're here to help you. Send us your questions!</p>
+    </div>
+
+    <div class="support-layout">
+
+        <!-- CHAT LIST -->
+        <div class="chat-sidebar">
+
+            <h3>My Conversations</h3>
+
+            <form method="POST" action="{% url 'support_chat' %}">
+                {% csrf_token %}
+                <input type="text" name="subject"
+                       placeholder="Enter chat subject..." required>
+                <button type="submit">+ New Chat</button>
+            </form>
+
+            {% for chat in chats %}
+                <a class="chat-item"
+                   href="{% url 'support_chat' %}?chat_id={{ chat.id }}">
+
+                    <strong>{{ chat.subject }}</strong>
+                    <span>{{ chat.status }}</span>
+
+                </a>
+            {% empty %}
+                <p>No conversations yet.</p>
+            {% endfor %}
+
+        </div>
+
+        <!-- CHAT WINDOW -->
+        <div class="chat-window">
+
+            {% if selected_chat %}
+
+                <div class="chat-title">
+                    <h3>{{ selected_chat.subject }}</h3>
+                    <span>{{ selected_chat.status }}</span>
+                </div>
+
+                <div class="chat-messages">
+
+                    {% for msg in chat_messages %}
+
+                        <div class="{% if msg.sender == request.user %}my-message{% else %}other-message{% endif %}">
+
+                            <strong>{{ msg.sender.username }}</strong>
+                            <p>{{ msg.message }}</p>
+                            <small>{{ msg.sent_at|date:"d M Y, h:i A" }}</small>
+
+                        </div>
+
+                    {% empty %}
+                        <p class="empty-chat">Start your conversation!</p>
+                    {% endfor %}
+
+                </div>
+
+                {% if selected_chat.status != 'Closed' %}
+
+                    <form method="POST"
+                          action="{% url 'send_message' selected_chat.id %}"
+                          class="message-form">
+
+                        {% csrf_token %}
+
+                        <input type="text" name="message"
+                               placeholder="Type your message..."
+                               required>
+
+                        <button type="submit">Send</button>
+
+                    </form>
+
+                {% else %}
+                    <p>This conversation is closed.</p>
+                {% endif %}
+
+            {% else %}
+
+                <div class="chat-welcome">
+                    <h2>Welcome to KitchenCraft Support!</h2>
+                    <p>Select a conversation or create a new chat.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

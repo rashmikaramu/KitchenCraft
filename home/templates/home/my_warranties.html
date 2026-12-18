@@ -1,0 +1,211 @@
+{% extends "home/base.html" %}
+
+{% block title %}My Digital Warranty | Rashmika Enterprises{% endblock %}
+
+{% block content %}
+
+<section class="warranty-section">
+
+    <div class="warranty-heading">
+        <h1>My Digital Warranty</h1>
+        <p>Your product protection details in one place.</p>
+    </div>
+
+    <div class="warranty-container">
+
+        {% for warranty in warranties %}
+
+        <div class="warranty-card">
+
+            <div class="warranty-card-header">
+                <div>
+                    <h2>RASHMIKA</h2>
+                    <span>ENTERPRISES</span>
+                </div>
+
+                <div class="warranty-label">
+                    DIGITAL WARRANTY
+                </div>
+            </div>
+
+            <div class="warranty-body">
+
+                <p class="warranty-id">
+                    WARRANTY ID: {{ warranty.warranty_id }}
+                </p>
+
+                <h3>{{ warranty.order_item.product.name }}</h3>
+
+                {% if warranty.order_item.product.image %}
+                <img
+                    src="{{ warranty.order_item.product.image.url }}"
+                    alt="{{ warranty.order_item.product.name }}"
+                    class="warranty-product-image">
+                {% endif %}
+
+                <p class="warranty-customer">
+                    Customer: {{ warranty.order_item.order.customer_name }}
+                </p>
+
+                <div class="warranty-details">
+
+                    <div>
+                        <small>Purchase Date</small>
+                        <strong>{{ warranty.purchase_date|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div>
+                        <small>Warranty Period</small>
+                        <strong>{{ warranty.warranty_months }} Months</strong>
+                    </div>
+
+                    <div>
+                        <small>Expiry Date</small>
+                        <strong>{{ warranty.expiry_date|date:"d M Y" }}</strong>
+                    </div>
+
+                    <div>
+                        <small>Order Number</small>
+                        <strong>#{{ warranty.order_item.order.id }}</strong>
+                    </div>
+
+                </div>
+
+                <div class="warranty-status-row">
+                    <span>Warranty Status</span>
+
+                    {% if warranty.warranty_status == "Active" %}
+                        <strong class="warranty-active">ACTIVE</strong>
+                    {% else %}
+                        <strong class="warranty-expired">EXPIRED</strong>
+                    {% endif %}
+                </div>
+
+            </div>
+
+            <div class="warranty-card-footer">
+                <p>Thank you for choosing Rashmika Enterprises.</p>
+                <span>Quality • Durability • Trust</span>
+            </div>
+
+            <button type="button"
+                    class="warranty-download-btn"
+                    onclick="downloadWarrantyCard(this)">
+                Download Warranty PDF
+            </button>
+
+        </div>
+
+        {% empty %}
+
+        <div class="no-warranty">
+            <h3>No Warranty Cards Available</h3>
+            <p>Your Digital Warranty Card will appear here after placing an order.</p>
+            <a href="{% url 'product' %}">Explore Products</a>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+async function downloadWarrantyCard(button) {
+
+    const card = button.closest(".warranty-card");
+
+    if (!card) {
+        alert("Warranty card not found!");
+        return;
+    }
+
+    if (typeof html2pdf === "undefined") {
+        alert("PDF library not loaded. Check your internet connection.");
+        return;
+    }
+
+    button.disabled = true;
+    button.innerText = "Preparing PDF...";
+
+    try {
+
+        const clone = card.cloneNode(true);
+
+        const cloneButton = clone.querySelector(".warranty-download-btn");
+
+        if (cloneButton) {
+            cloneButton.remove();
+        }
+
+        // Make the cloned card visible but keep it outside the screen
+        clone.style.position = "fixed";
+        clone.style.left = "-10000px";
+        clone.style.top = "0";
+        clone.style.width = "650px";
+        clone.style.maxWidth = "650px";
+        clone.style.height = "auto";
+        clone.style.overflow = "visible";
+        clone.style.background = "#ffffff";
+        clone.style.zIndex = "99999";
+
+        document.body.appendChild(clone);
+
+        // Wait until product images load
+        const images = clone.querySelectorAll("img");
+
+        await Promise.all(
+            Array.from(images).map(img => {
+                if (img.complete) {
+                    return Promise.resolve();
+                }
+
+                return new Promise(resolve => {
+                    img.onload = resolve;
+                    img.onerror = resolve;
+                });
+            })
+        );
+
+        await html2pdf()
+            .set({
+                margin: 10,
+                filename: "Rashmika_Enterprises_Warranty.pdf",
+                image: {
+                    type: "jpeg",
+                    quality: 0.98
+                },
+                html2canvas: {
+                    scale: 2,
+                    useCORS: true,
+                    backgroundColor: "#ffffff",
+                    logging: true
+                },
+                jsPDF: {
+                    unit: "mm",
+                    format: "a4",
+                    orientation: "portrait"
+                }
+            })
+            .from(clone)
+            .save();
+
+        clone.remove();
+
+    } catch (error) {
+
+        console.error("PDF Error:", error);
+        alert("PDF generation failed. Please check the browser console.");
+
+    } finally {
+
+        button.disabled = false;
+        button.innerText = "Download Warranty PDF";
+
+    }
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "home/base.html" %}
+
+{% block title %}Order Success{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>Order Placed Successfully!</h1>
+
+    <p>Thank you for choosing Rashmika Enterprises.</p>
+
+    <p>Your order has been received.</p>
+     <p>Order ID: {{ order.id }}</p>
+
+    <p>Customer: {{ order.customer_name }}</p>
+
+    <p>Total Amount: ₹{{ order.total_amount }}</p>
+
+    <p>Order Status: {{ order.status }}</p>
+
+    <a href="{% url 'product' %}" class="btn">
+        Continue Shopping
+    </a>
+
+</section>
+
+{% endblock %}

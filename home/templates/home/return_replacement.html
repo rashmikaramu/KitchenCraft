@@ -1,0 +1,48 @@
+{% extends 'home/base.html' %}
+{% block title %}Return & Replacement | KitchenCraft{% endblock %}
+
+{% block content %}
+
+<section class="return-section">
+
+    <div class="return-container">
+
+        <h1>Return & Replacement</h1>
+        <p>Request a return or replacement for your delivered product.</p>
+
+        <div class="return-product">
+            <h3>Product Details</h3>
+
+            <p><strong>Product:</strong> {{ order_item.product.name }}</p>
+            <p><strong>Order ID:</strong> #{{ order_item.order.id }}</p>
+            <p><strong>Quantity:</strong> {{ order_item.quantity }}</p>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Request Type</label>
+            <select name="request_type" required>
+                <option value="">Select Request</option>
+                <option value="Return">Return</option>
+                <option value="Replacement">Replacement</option>
+            </select>
+
+            <label>Reason</label>
+            <textarea
+                name="reason"
+                rows="5"
+                placeholder="Explain why you need a return or replacement..."
+                required
+            ></textarea>
+
+            <button type="submit">Submit Request</button>
+
+            <a href="{% url 'my_orders' %}">Back to My Orders</a>
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,70 @@
+
+{% extends "home/base.html" %}
+
+{% block title %}Shopping Cart{% endblock %}
+
+{% block content %}
+
+<section class="products">
+
+    <h1>My Shopping Cart 🛒</h1>
+
+    {% for item in cart_items %}
+
+    <div class="product-card">
+
+        {% if item.product.image %}
+            <img src="{{ item.product.image.url }}"
+                 alt="{{ item.product.name }}"
+                 width="150">
+        {% endif %}
+
+        <h3>{{ item.product.name }}</h3>
+
+        <p>Price: ₹{{ item.product.price }}</p>
+
+        <form method="POST"
+              action="{% url 'update_cart' item.product.id %}">
+
+            {% csrf_token %}
+
+            <button type="submit" name="quantity"
+                    value="{{ item.quantity|add:'-1' }}">−</button>
+
+            <span>{{ item.quantity }}</span>
+
+            <button type="submit" name="quantity"
+                    value="{{ item.quantity|add:'1' }}">+</button>
+
+        </form>
+
+        <p>Subtotal: ₹{{ item.subtotal }}</p>
+
+        <a href="{% url 'remove_cart' item.product.id %}">
+            <button type="button">Remove Product</button>
+        </a>
+
+    </div>
+
+    {% empty %}
+
+        <h2>Your Cart is Empty!</h2>
+        <a href="{% url 'product' %}">Explore Products</a>
+
+    {% endfor %}
+
+    {% if cart_items %}
+
+        <h2>Grand Total: ₹{{ total }}</h2>
+
+        <a href="{% url 'product' %}">Continue Shopping</a>
+
+        <a href="{% url 'checkout' %}" class="btn">
+            Proceed to Checkout
+        </a>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,87 @@
+
+{% extends "home/base.html" %}
+
+{% block content %}
+
+<section class="products">
+
+    <h2>Our Products</h2>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="product-card">
+
+            {% if product.image %}
+                <img src="{{ product.image.url }}"
+                     alt="{{ product.name }}">
+            {% endif %}
+
+            <h3>{{ product.name }}</h3>
+
+            <p>{{ product.description }}</p>
+
+            <h4>₹{{ product.price }}</h4>
+
+            <p>
+                {% if product.stock > 0 %}
+                    Available Stock: {{ product.stock }}
+                {% else %}
+                    Out of Stock
+                {% endif %}
+            </p>
+
+            <!-- VIEW DETAILS -->
+            <a href="{% url 'product_details' product.id %}"
+               class="product-view-btn">
+                View Details
+            </a>
+
+            <!-- ADD TO CART -->
+            {% if product.stock > 0 %}
+                <a href="{% url 'add_to_cart' product.id %}"
+                   class="product-cart-btn">
+                    Add to Cart
+                </a>
+            {% endif %}
+
+            <!-- CUSTOMIZE -->
+            <a href="{% url 'custom_request' product.id %}"
+               class="product-custom-btn">
+                Customize Product
+            </a>
+
+            <!-- THREE SEPARATE BUTTONS -->
+            <div class="product-extra-buttons">
+
+                <a href="{% url 'product_details' product.id %}#care-guide"
+                   class="extra-btn">
+                    Product Care
+                </a>
+
+                <a href="{% url 'product_details' product.id %}#customer-reviews"
+                   class="extra-btn">
+                    Reviews
+                </a>
+
+                <a href="{% url 'spare_parts_request' product.id %}"
+                   class="extra-btn">
+                    Spare Parts
+                </a>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <p>No products available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}
