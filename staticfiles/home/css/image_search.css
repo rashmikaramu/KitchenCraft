@@ -1,0 +1,154 @@
+
+.ai-search-section {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.ai-search-heading {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.ai-tag {
+    color: #a66b37;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.ai-search-heading h1 {
+    font-size: 34px;
+    color: #29251f;
+    margin: 15px 0;
+}
+
+.ai-search-heading p {
+    color: #777;
+}
+
+.upload-card {
+    max-width: 600px;
+    margin: auto;
+    padding: 40px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e9dfd1;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+}
+
+.upload-icon {
+    font-size: 45px;
+}
+
+.upload-card h2 {
+    color: #40372e;
+}
+
+.upload-card input {
+    display: none;
+}
+
+.upload-label {
+    display: inline-block;
+    margin: 20px 0;
+    padding: 13px 25px;
+    background: #eee5d9;
+    color: #59432e;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.upload-card button {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 8px;
+    background: #795333;
+    color: white;
+    cursor: pointer;
+}
+
+.upload-card button:hover {
+    background: #543b27;
+}
+
+.search-error {
+    color: #c0392b;
+}
+
+.ai-product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.ai-product-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 13px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.ai-product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.ai-product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.ai-product-info {
+    padding: 20px;
+}
+
+.ai-product-info h3 {
+    color: #382d23;
+}
+
+.ai-product-info h4 {
+    color: #795333;
+    font-size: 20px;
+}
+
+.similarity {
+    display: block;
+    color: #34734c;
+    font-size: 13px;
+    margin: 12px 0;
+}
+
+.ai-product-info a {
+    display: block;
+    text-align: center;
+    padding: 11px;
+    background: #795333;
+    color: white;
+    text-decoration: none;
+    border-radius: 7px;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px;
+    background: #f8f5f0;
+    border-radius: 12px;
+}
+
+@media(max-width: 600px) {
+    .ai-search-heading h1 {
+        font-size: 26px;
+    }
+
+    .upload-card {
+        padding: 25px;
+    }
+}
