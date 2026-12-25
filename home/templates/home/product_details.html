@@ -5,16 +5,14 @@
 
 <div class="product-details">
 
-    <!-- PRODUCT IMAGE / 360 VIEW -->
+    <!-- PRODUCT IMAGE -->
     <div class="details-image">
 
         {% if product_360_images %}
 
             <div class="product-360-view">
 
-                <span class="view-360-label">
-                    360° PRODUCT VIEW
-                </span>
+                <span class="view-360-label">360° PRODUCT VIEW</span>
 
                 <img
                     id="product360MainImage"
@@ -30,11 +28,7 @@
 
                 <div class="view-360-controls">
                     <button type="button" id="prev360">❮</button>
-
-                    <span id="frameCounter">
-                        1 / {{ product_360_images|length }}
-                    </span>
-
+                    <span id="frameCounter">1 / {{ product_360_images|length }}</span>
                     <button type="button" id="next360">❯</button>
                 </div>
 
@@ -50,7 +44,6 @@
 
     </div>
 
-
     <!-- PRODUCT INFORMATION -->
     <div class="details-info">
 
@@ -60,7 +53,7 @@
             Category: {{ product.category }}
         </p>
 
-        <h2>₹{{ product.price }}</h2>
+        <h2 class="product-detail-price">₹{{ product.price }}</h2>
 
         <p class="product-description">
             {{ product.description }}
@@ -74,77 +67,96 @@
             {% endif %}
         </p>
 
+        <!-- CART AND WISHLIST BUTTONS -->
+        <div class="product-action-buttons">
 
-        <!-- ADD TO CART -->
-        {% if product.stock > 0 %}
+            {% if product.stock > 0 %}
 
-            <a href="{% url 'add_to_cart' product.id %}"
-               class="details-btn">
-                Add to Cart
-            </a>
+                <a href="{% url 'add_to_cart' product.id %}"
+                   class="details-btn">
+                    🛒 Add to Cart
+                </a>
 
-        {% else %}
+            {% else %}
 
-            <button type="button" disabled>
-                Out of Stock
-            </button>
+                <button type="button" class="details-btn" disabled>
+                    Out of Stock
+                </button>
 
-        {% endif %}
+            {% endif %}
 
+            {% if user.is_authenticated %}
 
-        <!-- CUSTOMIZE PRODUCT -->
+                <a href="{% url 'add_wishlist' product.id %}"
+                   class="wishlist-btn">
+                    ♡ Add to Wishlist
+                </a>
+
+            {% else %}
+
+                <a href="{% url 'login' %}"
+                   class="wishlist-btn">
+                    ♡ Login to Add Wishlist
+                </a>
+
+            {% endif %}
+
+        </div>
+
+        <!-- CUSTOMIZE -->
         <a href="{% url 'custom_request' product.id %}"
            class="customize-btn">
             Customize This Product
         </a>
+
         <a href="{% url 'spare_parts_request' product.id %}"
-        class="customize-btn">
-         Request Spare Parts
-        </a>
-        
-<!-- CUSTOMER SUPPORT CHAT -->
-
-<div class="product-support-section">
-
-    <h3>💬 Need Help With This Product?</h3>
-
-    <p>
-        Have questions about {{ product.name }}?
-        Our support team is ready to help you.
-    </p>
-
-    {% if user.is_authenticated %}
-
-        <form method="POST" action="{% url 'support_chat' %}">
-            {% csrf_token %}
-
-            <input type="hidden"
-                   name="product_id"
-                   value="{{ product.id }}">
-
-            <input type="hidden"
-                   name="subject"
-                   value="Support for {{ product.name }}">
-
-            <button type="submit" class="product-support-btn">
-                💬 Chat With Support
-            </button>
-        </form>
-
-    {% else %}
-
-        <a href="{% url 'login' %}" class="product-support-btn">
-            Login to Chat With Support
+           class="customize-btn">
+            Request Spare Parts
         </a>
 
-    {% endif %}
+        <!-- CUSTOMER SUPPORT -->
+        <div class="product-support-section">
 
-</div>
+            <h3>💬 Need Help With This Product?</h3>
+
+            <p>
+                Have questions about {{ product.name }}?
+                Our support team is ready to help you.
+            </p>
+
+            {% if user.is_authenticated %}
+
+                <form method="POST" action="{% url 'support_chat' %}">
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="product_id"
+                           value="{{ product.id }}">
+
+                    <input type="hidden"
+                           name="subject"
+                           value="Support for {{ product.name }}">
+
+                    <button type="submit" class="product-support-btn">
+                        💬 Chat With Support
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'login' %}" class="product-support-btn">
+                    Login to Chat With Support
+                </a>
+
+            {% endif %}
+
+        </div>
 
         <!-- PRODUCT CARE GUIDE -->
         {% if care_guide %}
 
             <div class="product-care-box">
+
                 <h3>🛠️ Product Care Guide</h3>
 
                 <details>
@@ -171,8 +183,6 @@
 
         {% endif %}
 
-        <br>
-
         <a href="{% url 'product' %}" class="back-btn">
             ← Back to Products
         </a>
@@ -184,11 +194,9 @@
 
 <!-- CUSTOMER REVIEWS -->
 <section class="reviews-section" id="customer-reviews">
-</section>
 
     <h2>Customer Reviews</h2>
 
-    <!-- REVIEW FORM -->
     {% if user.is_authenticated %}
 
         <form method="POST"
@@ -218,18 +226,18 @@
                 required
             ></textarea>
 
-            <button type="submit">
-                Submit Review
-            </button>
+            <button type="submit">Submit Review</button>
 
         </form>
 
     {% else %}
 
-        <p>Please <a href="{% url 'login' %}">login</a> to write a review.</p>
+        <p>
+            Please <a href="{% url 'login' %}">login</a>
+            to write a review.
+        </p>
 
     {% endif %}
-
 
     <!-- DISPLAY REVIEWS -->
     <div class="review-list">
@@ -270,17 +278,13 @@ document.addEventListener("DOMContentLoaded", function () {
     const mainImage = document.getElementById("product360MainImage");
     const framesContainer = document.getElementById("product360Frames");
 
-    if (!mainImage || !framesContainer) {
-        return;
-    }
+    if (!mainImage || !framesContainer) return;
 
     const frames = Array.from(
         framesContainer.querySelectorAll("span")
     ).map(item => item.dataset.src);
 
-    if (frames.length === 0) {
-        return;
-    }
+    if (frames.length === 0) return;
 
     let currentIndex = 0;
     let startX = 0;
@@ -292,7 +296,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function showFrame(index) {
 
         currentIndex = (index + frames.length) % frames.length;
-
         mainImage.src = frames[currentIndex];
 
         counter.textContent =
@@ -308,11 +311,8 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     mainImage.addEventListener("pointerdown", function (event) {
-
         startX = event.clientX;
-
         mainImage.setPointerCapture(event.pointerId);
-
     });
 
     mainImage.addEventListener("pointerup", function (event) {
@@ -320,15 +320,12 @@ document.addEventListener("DOMContentLoaded", function () {
         const difference = event.clientX - startX;
 
         if (Math.abs(difference) > 15) {
-
-            if (difference < 0) {
-                showFrame(currentIndex + 1);
-            } else {
-                showFrame(currentIndex - 1);
-            }
-
+            showFrame(
+                difference < 0
+                    ? currentIndex + 1
+                    : currentIndex - 1
+            );
         }
-
     });
 
 });

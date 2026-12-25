@@ -9,7 +9,8 @@
 
     <title>{% block title %}Rashmika Enterprises{% endblock %}</title>
 
-    <link rel="stylesheet" href="{% static 'home/css/style.css' %}?v=31">
+    <link rel="stylesheet" href="{% static 'home/css/style.css' %}?v=32">
+
 </head>
 
 <body>
@@ -17,10 +18,12 @@
 <!-- NAVBAR -->
 <header class="navbar">
 
+    <!-- LOGO -->
     <a href="{% url 'home' %}" class="logo">
         RASHMIKA <span>ENTERPRISES</span>
     </a>
 
+    <!-- NAVIGATION LINKS -->
     <nav class="nav-links">
 
         <a href="{% url 'home' %}">Home</a>
@@ -34,26 +37,39 @@
             <a href="{% url 'my_orders' %}">My Orders</a>
 
             <a href="{% url 'wishlist' %}">My Wishlist</a>
-            <a href="{% url 'image_search' %}" class="nav-link">
-            <a href="{% url 'image_search' %}" class="nav-link"><i class="fas fa-camera"></i> AI Image Search</a>
+
+            <a href="{% url 'image_search' %}">
+                AI Image Search
+            </a>
+
             <a href="{% url 'cart' %}">My Cart</a>
+
+            <a href="{% url 'my_warranties' %}">
+                My Warranty
+            </a>
 
             <a href="{% url 'logout' %}">Logout</a>
 
-            <a href="{% url 'my_warranties' %}">My Warranty</a>
-
         {% else %}
 
-            <a href="{% url 'login' %}">Customer Login</a>
+            <a href="{% url 'login' %}">
+                Customer Login
+            </a>
 
-            <a href="{% url 'register' %}">Register</a>
+            <a href="{% url 'register' %}">
+                Register
+            </a>
 
         {% endif %}
 
+        <!-- ADMIN LOGIN -->
+        <a href="{% url 'admin:login' %}" class="admin-login-link">
+            Admin Login
+        </a>
+
     </nav>
 
-
-    <!-- SEARCH -->
+    <!-- SEARCH BAR -->
     <form method="GET"
           action="{% url 'product' %}"
           class="navbar-search">
@@ -65,46 +81,48 @@
             value="{{ request.GET.search|default:'' }}"
         >
 
-        <button type="submit">Search</button>
+        <button type="submit">
+            Search
+        </button>
 
     </form>
-
 
     <!-- NOTIFICATION BELL -->
     {% if user.is_authenticated %}
 
-    <div class="notification-bell" data-order-notifications>
+        <div class="notification-bell"
+             data-order-notifications>
 
-        <button type="button"
-                data-notification-toggle
-                aria-expanded="false"
-                aria-label="Order notifications">
+            <button type="button"
+                    data-notification-toggle
+                    aria-expanded="false"
+                    aria-label="Order notifications">
 
-            🔔
+                🔔
 
-            <span class="notification-count"
-                  data-notification-count
-                  hidden>0</span>
+                <span class="notification-count"
+                      data-notification-count
+                      hidden>0</span>
 
-        </button>
-
-        <div class="notification-panel"
-             data-notification-panel
-             hidden>
-
-            <h3>Order Notifications</h3>
-
-            <button type="button" data-mark-all-read>
-                Mark all as read
             </button>
 
-            <div data-notification-list>
-                <p>No new notifications</p>
+            <div class="notification-panel"
+                 data-notification-panel
+                 hidden>
+
+                <h3>Order Notifications</h3>
+
+                <button type="button" data-mark-all-read>
+                    Mark all as read
+                </button>
+
+                <div data-notification-list>
+                    <p>No new notifications</p>
+                </div>
+
             </div>
 
         </div>
-
-    </div>
 
     {% endif %}
 
@@ -159,13 +177,13 @@
 <!-- NOTIFICATION API URLS -->
 {% if user.is_authenticated %}
 
-<script>
-    window.KITCHENCRAFT_NOTIFICATIONS_URL =
-        "{% url 'order_notifications_api' %}";
+    <script>
+        window.KITCHENCRAFT_NOTIFICATIONS_URL =
+            "{% url 'order_notifications_api' %}";
 
-    window.KITCHENCRAFT_MARK_READ_URL =
-        "{% url 'mark_order_notifications_read' %}";
-</script>
+        window.KITCHENCRAFT_MARK_READ_URL =
+            "{% url 'mark_order_notifications_read' %}";
+    </script>
 
 {% endif %}
 
@@ -175,3 +193,4 @@
 
 </body>
 </html>
+ 
