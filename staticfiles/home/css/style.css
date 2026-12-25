@@ -1,75 +1,127 @@
 
-/* =====================================
-   KITCHENCRAFT - PRODUCT DETAILS DESIGN
-===================================== */
+/* ==========================================
+   KITCHENCRAFT PREMIUM THEME
+   Black | Bronze | Cream
+   Responsive Laptop + Mobile
+========================================== */
+
+:root {
+    --kc-dark: #25211e;
+    --kc-dark-light: #38302a;
+    --kc-bronze: #a7653c;
+    --kc-gold: #c99a64;
+    --kc-cream: #faf6f0;
+    --kc-white: #ffffff;
+    --kc-text: #514940;
+    --kc-muted: #81776e;
+    --kc-border: #e8ddd0;
+    --kc-shadow: 0 12px 35px rgba(50, 35, 20, 0.08);
+    --kc-radius: 16px;
+    --kc-transition: all 0.3s ease;
+}
+
+/* GLOBAL BOX SIZING */
+
+.product-details *,
+.reviews-section *,
+.settings-page *,
+.settings-card * {
+    box-sizing: border-box;
+}
+
+/* ==========================================
+   PRODUCT DETAILS
+========================================== */
 
 .product-details {
-    width: 92%;
-    max-width: 1250px;
+    width: min(94%, 1250px);
     margin: 45px auto;
-    padding: 35px;
+    padding: clamp(18px, 3vw, 38px);
+
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 45px;
-    align-items: start;
-    background: #ffffff;
-    border: 1px solid #e5d8cc;
-    border-radius: 18px;
-    box-shadow: 0 8px 30px rgba(0,0,0,0.07);
+    gap: clamp(20px, 4vw, 45px);
+    align-items: center;
+
+    background: var(--kc-white);
+    border: 1px solid var(--kc-border);
+    border-radius: 22px;
+    box-shadow: var(--kc-shadow);
+
+    animation: kcFadeUp 0.7s ease both;
 }
+
+/* PRODUCT IMAGE */
 
 .details-image {
     width: 100%;
     min-width: 0;
+    height: 420px;
     padding: 20px;
-    background: #f8f5f1;
-    border: 1px solid #e5d8cc;
-    border-radius: 15px;
-    text-align: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(145deg, #fcf8f2, #f0e7db);
+    border: 1px solid var(--kc-border);
+    border-radius: var(--kc-radius);
+    overflow: hidden;
 }
 
 .details-image img {
     display: block;
     width: 100%;
-    max-height: 480px;
+    height: 100%;
+    max-height: 380px;
+
     object-fit: contain;
-    margin: auto;
-    border-radius: 10px;
+    object-position: center;
+
+    transition: transform 0.5s ease;
 }
+
+.details-image:hover img {
+    transform: scale(1.04);
+}
+
+/* PRODUCT INFORMATION */
 
 .details-info {
     min-width: 0;
-    padding: 10px 5px;
+    padding: 10px;
 }
 
 .details-info h1 {
-    color: #292929;
-    font-size: clamp(26px, 3vw, 36px);
+    color: var(--kc-dark);
+    font-size: clamp(26px, 3vw, 39px);
     line-height: 1.3;
-    margin-bottom: 15px;
+    margin-bottom: 18px;
+    font-weight: 750;
 }
 
 .details-info h2,
 .details-info h3 {
-    color: #a7653c;
-    margin: 18px 0 10px;
+    color: var(--kc-bronze);
+    margin: 22px 0 12px;
 }
 
 .details-info p {
-    color: #666666;
+    color: var(--kc-text);
     font-size: 15px;
     line-height: 1.8;
     overflow-wrap: anywhere;
 }
 
 .details-info .price {
-    color: #a7653c;
-    font-size: 27px;
-    font-weight: 700;
+    display: inline-block;
+    color: var(--kc-bronze);
+    font-size: 30px;
+    font-weight: 800;
     margin: 18px 0;
 }
 
-/* CART AND WISHLIST BUTTONS */
+/* PRODUCT BUTTONS */
 
 .product-action-buttons {
     display: grid;
@@ -80,124 +132,330 @@
 
 .details-btn,
 .wishlist-btn {
+    min-height: 50px;
+    padding: 13px 16px;
+
     display: flex;
     justify-content: center;
     align-items: center;
-    min-height: 48px;
-    padding: 12px 15px;
-    border: 1px solid #292929;
-    border-radius: 8px;
-    background: #292929;
-    color: #ffffff;
-    text-align: center;
-    font-size: 14px;
-    font-weight: 600;
-    transition: 0.3s ease;
-    cursor: pointer;
-}
 
-.wishlist-btn {
-    background: #ffffff;
-    color: #a7653c;
-    border-color: #a7653c;
+    border: 1px solid var(--kc-dark);
+    border-radius: 9px;
+
+    background: var(--kc-dark);
+    color: white;
+
+    text-align: center;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: var(--kc-transition);
 }
 
 .details-btn:hover {
-    background: #a7653c;
-    border-color: #a7653c;
-    color: white;
+    background: var(--kc-bronze);
+    border-color: var(--kc-bronze);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(167, 101, 60, 0.2);
+}
+
+.wishlist-btn {
+    background: transparent;
+    color: var(--kc-bronze);
+    border-color: var(--kc-bronze);
 }
 
 .wishlist-btn:hover {
-    background: #a7653c;
+    background: var(--kc-bronze);
     color: white;
+    transform: translateY(-3px);
 }
 
-.details-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
+.details-btn:active,
+.wishlist-btn:active {
+    transform: scale(0.97);
 }
 
-/* OTHER PRODUCT ACTIONS */
+/* CUSTOMIZE AND SPARE PARTS */
 
 .customize-btn,
 .spare-parts-btn {
     display: block;
     width: 100%;
-    padding: 13px;
+    min-height: 48px;
+    padding: 14px;
     margin-top: 12px;
-    border-radius: 8px;
+
+    background: var(--kc-cream);
+    color: var(--kc-bronze);
+
+    border: 1px solid var(--kc-bronze);
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
     text-align: center;
-    background: #f8f5f1;
-    border: 1px solid #a7653c;
-    color: #a7653c;
-    font-weight: 600;
-    transition: 0.3s;
+    text-decoration: none;
+
+    transition: var(--kc-transition);
 }
 
 .customize-btn:hover,
 .spare-parts-btn:hover {
-    background: #a7653c;
+    background: var(--kc-bronze);
     color: white;
+    transform: translateY(-2px);
 }
 
-/* REVIEWS SECTION */
+/* ==========================================
+   REVIEWS
+========================================== */
 
 .reviews-section {
-    width: 92%;
-    max-width: 1250px;
-    margin: 45px auto;
-    padding: 30px;
-    background: #ffffff;
-    border: 1px solid #e5d8cc;
-    border-radius: 15px;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+    width: min(94%, 1250px);
+    margin: 40px auto;
+    padding: clamp(20px, 3vw, 35px);
+
+    background: var(--kc-white);
+    border: 1px solid var(--kc-border);
+    border-radius: 20px;
+    box-shadow: var(--kc-shadow);
+
+    animation: kcFadeUp 0.8s ease both;
 }
 
 .reviews-section h2 {
-    color: #292929;
-    margin-bottom: 20px;
+    color: var(--kc-dark);
+    font-size: 27px;
+    margin-bottom: 22px;
 }
 
 .review-card {
-    padding: 18px;
-    margin: 15px 0;
-    background: #f8f5f1;
-    border-left: 4px solid #a7653c;
-    border-radius: 8px;
+    padding: 22px;
+    margin: 16px 0;
+
+    background: var(--kc-cream);
+    border: 1px solid var(--kc-border);
+    border-left: 5px solid var(--kc-bronze);
+    border-radius: 12px;
+
+    transition: var(--kc-transition);
 }
 
-/* TABLET */
+.review-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--kc-shadow);
+}
+
+/* ==========================================
+   SETTINGS PAGE
+========================================== */
+
+.settings-page {
+    width: 100%;
+    min-height: 70vh;
+    padding: 55px 18px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--kc-cream);
+    animation: kcFadeUp 0.6s ease both;
+}
+
+.settings-page h1 {
+    color: var(--kc-dark);
+    font-size: clamp(27px, 4vw, 35px);
+    font-weight: 750;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.settings-page > p {
+    color: var(--kc-muted);
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* SETTINGS CARD */
+
+.settings-card {
+    width: min(100%, 550px);
+    padding: clamp(20px, 4vw, 32px);
+    margin: 12px 0;
+
+    background: var(--kc-white);
+    border: 1px solid var(--kc-border);
+    border-radius: 16px;
+    box-shadow: var(--kc-shadow);
+
+    transition: var(--kc-transition);
+}
+
+.settings-card:hover {
+    box-shadow: 0 16px 40px rgba(50, 35, 20, 0.12);
+}
+
+.settings-card h2,
+.settings-card h3 {
+    color: var(--kc-dark);
+    font-size: 21px;
+    margin-bottom: 18px;
+}
+
+.settings-card p {
+    color: var(--kc-text);
+    font-size: 15px;
+    line-height: 1.7;
+    margin: 12px 0;
+}
+
+/* SETTINGS LINKS */
+
+.settings-card a,
+.settings-back {
+    display: inline-block;
+    margin: 10px 12px 0 0;
+
+    color: var(--kc-bronze);
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: var(--kc-transition);
+}
+
+.settings-card a:hover,
+.settings-back:hover {
+    color: var(--kc-dark);
+}
+
+/* SETTINGS FORM */
+
+.settings-card form {
+    width: 100%;
+}
+
+.settings-card form p {
+    margin-bottom: 17px;
+}
+
+.settings-card label {
+    display: block;
+    color: var(--kc-dark);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.settings-card input,
+.settings-card select,
+.settings-card textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+
+    color: var(--kc-text);
+    background: #fffdf9;
+
+    border: 1px solid var(--kc-border);
+    border-radius: 8px;
+    outline: none;
+
+    font-size: 14px;
+    transition: var(--kc-transition);
+}
+
+.settings-card input:focus,
+.settings-card select:focus,
+.settings-card textarea:focus {
+    border-color: var(--kc-bronze);
+    box-shadow: 0 0 0 3px rgba(167, 101, 60, 0.10);
+}
+
+/* SETTINGS BUTTON */
+
+.settings-card button {
+    width: 100%;
+    min-height: 48px;
+    padding: 13px 20px;
+    margin-top: 12px;
+
+    background: var(--kc-dark);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: var(--kc-transition);
+}
+
+.settings-card button:hover {
+    background: var(--kc-bronze);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(167, 101, 60, 0.2);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes kcFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   TABLET
+========================================== */
 
 @media (max-width: 900px) {
     .product-details {
-        gap: 25px;
-        padding: 25px;
-    }
-
-    .details-image img {
-        max-height: 350px;
-    }
-}
-
-/* MOBILE */
-
-@media (max-width: 600px) {
-    .product-details {
-        width: 94%;
-        margin: 20px auto;
-        padding: 15px;
-        grid-template-columns: 1fr;
-        gap: 20px;
-        border-radius: 12px;
+        gap: 22px;
     }
 
     .details-image {
+        height: 340px;
+    }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .product-details {
+        width: 94%;
+        margin: 22px auto;
+        padding: 16px;
+
+        grid-template-columns: 1fr;
+        gap: 20px;
+
+        border-radius: 15px;
+    }
+
+    .details-image {
+        height: 280px;
         padding: 12px;
     }
 
     .details-image img {
-        max-height: 280px;
+        max-height: 250px;
     }
 
     .details-info {
@@ -212,6 +470,10 @@
         font-size: 14px;
     }
 
+    .details-info .price {
+        font-size: 26px;
+    }
+
     .product-action-buttons {
         grid-template-columns: 1fr;
         gap: 10px;
@@ -220,12 +482,44 @@
     .details-btn,
     .wishlist-btn {
         width: 100%;
-        min-height: 46px;
     }
 
     .reviews-section {
         width: 94%;
-        margin: 25px auto;
+        margin: 22px auto;
         padding: 18px;
+    }
+
+    .reviews-section h2 {
+        font-size: 23px;
+    }
+
+    .review-card {
+        padding: 16px;
+    }
+
+    .settings-page {
+        min-height: 65vh;
+        padding: 35px 15px;
+    }
+
+    .settings-card {
+        padding: 20px;
+    }
+
+    .settings-card h2,
+    .settings-card h3 {
+        font-size: 19px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
     }
 }

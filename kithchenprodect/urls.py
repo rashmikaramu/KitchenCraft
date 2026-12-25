@@ -20,10 +20,12 @@ from django.urls import path
 from home import views
 from django.conf import settings
 from django.conf.urls.static import static
+from django.contrib.auth import views as auth_views
 
 urlpatterns = [
     # ADMIN
     path('admin/', admin.site.urls),
+    path('settings/', views.settings_page, name='settings'),
 
     # MAIN PAGES
     path('', views.home, name='home'),
@@ -72,8 +74,22 @@ urlpatterns = [
 
     path('support-chat/', views.support_chat, name='support_chat'),
     path('send-message/<int:chat_id>/', views.send_message, name='send_message'),
+    path(
+    'password_change/',
+    auth_views.PasswordChangeView.as_view(
+        template_name='home/password_change.html',
+        success_url='/password_change/done/'
+    ),
+    name='password_change'
+),
 
-    
+path(
+    'password_change/done/',
+    auth_views.PasswordChangeDoneView.as_view(
+        template_name='home/password_change_done.html'
+    ),
+    name='password_change_done'
+),
 ]
 
 

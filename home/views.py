@@ -854,3 +854,9 @@ def send_message(request, chat_id):
         chat.save()
 
     return redirect(f'/support-chat/?chat_id={chat.id}')
+# CUSTOMER SETTINGS
+
+@login_required
+def settings_page(request):
+
+    return render(request, 'home/settings.html')

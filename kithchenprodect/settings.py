@@ -1,29 +1,39 @@
+
 from pathlib import Path
 import os
 
-# Base Directory
+# =====================================
+# BASE DIRECTORY
+# =====================================
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Security Settings
+# =====================================
+# SECURITY SETTINGS
+# =====================================
+
 SECRET_KEY = os.environ.get(
     'SECRET_KEY',
     'django-insecure-local-development-only-change-this-key'
 )
 
-DEBUG = os.environ.get('DEBUG', 'False').lower() == 'true'
+DEBUG = os.environ.get('DEBUG', 'True').lower() == 'true'
 
 ALLOWED_HOSTS = [
     host.strip()
     for host in os.environ.get(
         'ALLOWED_HOSTS',
-        '.vercel.app,localhost,127.0.0.1'
+        'localhost,127.0.0.1,.vercel.app'
     ).split(',')
     if host.strip()
 ]
 
 
-# Applications
+# =====================================
+# INSTALLED APPLICATIONS
+# =====================================
+
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -31,11 +41,15 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
     'home',
 ]
 
 
-# Middleware
+# =====================================
+# MIDDLEWARE
+# =====================================
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -47,16 +61,27 @@ MIDDLEWARE = [
 ]
 
 
-# URL Configuration
+# =====================================
+# URL CONFIGURATION
+# =====================================
+
 ROOT_URLCONF = 'kithchenprodect.urls'
 
 
-# Templates
+# =====================================
+# TEMPLATE CONFIGURATION
+# =====================================
+
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+
+        'DIRS': [
+            BASE_DIR / 'templates',
+        ],
+
         'APP_DIRS': True,
+
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
@@ -68,11 +93,17 @@ TEMPLATES = [
 ]
 
 
-# WSGI
+# =====================================
+# WSGI CONFIGURATION
+# =====================================
+
 WSGI_APPLICATION = 'kithchenprodect.wsgi.application'
 
 
-# Database
+# =====================================
+# DATABASE CONFIGURATION
+# =====================================
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -81,7 +112,10 @@ DATABASES = {
 }
 
 
-# Password Validation
+# =====================================
+# PASSWORD VALIDATION
+# =====================================
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
@@ -98,7 +132,10 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
-# Language and Time
+# =====================================
+# LANGUAGE AND TIME CONFIGURATION
+# =====================================
+
 LANGUAGE_CODE = 'en-us'
 
 TIME_ZONE = 'Asia/Kolkata'
@@ -108,37 +145,48 @@ USE_I18N = True
 USE_TZ = True
 
 
-# Static Files
+# =====================================
+# STATIC FILE CONFIGURATION
+# =====================================
+
 STATIC_URL = '/static/'
 
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 STATICFILES_DIRS = [
-    BASE_DIR / 'static',
+    BASE_DIR / 'home' / 'static',
 ]
 
 
-# Media Files
+# =====================================
+# MEDIA FILE CONFIGURATION
+# =====================================
+
 MEDIA_URL = '/media/'
 
 MEDIA_ROOT = BASE_DIR / 'media'
 
 
-# Email
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
-    },
-}
+# =====================================
+# EMAIL CONFIGURATION
+# =====================================
+
+EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
 
 
-# Login and Logout
-LOGIN_URL = 'login'
+# =====================================
+# LOGIN AND LOGOUT
+# =====================================
 
-LOGIN_REDIRECT_URL = 'home'
+LOGIN_URL = '/login/'
 
-LOGOUT_REDIRECT_URL = 'home'
+LOGIN_REDIRECT_URL = '/'
+
+LOGOUT_REDIRECT_URL = '/'
 
 
-# Default Primary Key
+# =====================================
+# DEFAULT PRIMARY KEY
+# =====================================
+
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
