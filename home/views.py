@@ -1,8 +1,12 @@
+
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.db import transaction
+from django.http import JsonResponse, HttpResponseForbidden
+from django.utils import timezone
+from django.views.decorators.http import require_POST
 
 from .models import (
     Product,
@@ -14,18 +18,18 @@ from .models import (
     ProductCareGuide,
     Product360Image,
     DigitalWarranty,
-    ReturnReplacement
+    ReturnReplacement,
+    OrderNotification,
+    SupportChat,
+    ChatMessage,
+    SparePartRequest,
 )
 
 from .forms import RegisterForm, LoginForm
-from .models import DigitalWarranty
-from django.http import JsonResponse
-from django.views.decorators.http import require_POST
-from .models import OrderNotification
+
 from PIL import Image, UnidentifiedImageError
 import imagehash
-from django.http import HttpResponseForbidden
-from .models import SupportChat, ChatMessage
+
 
 
 
@@ -685,7 +689,7 @@ def order_notifications_api(request):
         is_read=False
     ).count()
 
-    return JsonlnResponse({
+    return JsonResponse({
         'notifications': data,
         'unread_count': unread_count
     })
