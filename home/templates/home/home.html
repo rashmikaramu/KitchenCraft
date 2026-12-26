@@ -1,33 +1,18 @@
+```html
 {% extends "home/base.html" %}
 
 {% block content %}
 
-<section class="home-hero">
-    <div class="home-content">
+<section class="hero">
+    <h1>Welcome to KitchenCraft</h1>
 
-        <p class="home-tagline">CRAFTED WITH EXCELLENCE</p>
+    <p>
+        Discover quality kitchen products
+        and customized metal craftsmanship.
+    </p>
 
-        <h1>
-            Timeless Craftsmanship.<br>
-            <span>Modern Living.</span>
-        </h1>
-
-        <p class="home-description">
-            Discover quality kitchen products and customized
-            metal craftsmanship designed for everyday living.
-        </p>
-
-        <div class="home-buttons">
-            <a href="{% url 'product' %}" class="home-btn">
-                Explore Collection
-            </a>
-
-            <a href="{% url 'about' %}" class="home-outline-btn">
-                Discover Our Story
-            </a>
-        </div>
-
-    </div>
+    <a href="{% url 'product' %}">Explore Products</a>
 </section>
 
 {% endblock %}
+```

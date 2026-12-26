@@ -1,18 +1,18 @@
-{% extends "home/base.html" %}
 
-{% block title %}My Wishlist{% endblock %}
+{% extends "home/base.html" %}
 
 {% block content %}
 
-<section class="products">
+<section class="wishlist-section">
 
-    <h1>❤️ My Wishlist</h1>
+    <h2>My Wishlist</h2>
+    <p>Your favourite products are saved here.</p>
 
-    <div class="product-container">
+    <div class="wishlist-container">
 
-        {% for item in items %}
+        {% for item in wishlist_items %}
 
-        <div class="product-card">
+        <div class="wishlist-card">
 
             {% if item.product.image %}
                 <img src="{{ item.product.image.url }}"
@@ -26,20 +26,14 @@
             <h4>₹{{ item.product.price }}</h4>
 
             <a href="{% url 'product_details' item.product.id %}">
-                View Details
+                View Product
             </a>
-
-            <form method="POST"
-                  action="{% url 'remove_wishlist' item.product.id %}">
-                {% csrf_token %}
-                <button type="submit">Remove ❤️</button>
-            </form>
 
         </div>
 
         {% empty %}
 
-        <h2>Your Wishlist is Empty!</h2>
+        <p>Your wishlist is empty.</p>
         <a href="{% url 'product' %}">Explore Products</a>
 
         {% endfor %}

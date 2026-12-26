@@ -1,11 +1,18 @@
 
 {% extends "home/base.html" %}
 
+{% block title %}Our Products | KitchenCraft{% endblock %}
+
 {% block content %}
 
-<section class="products">
+<section class="products-section">
 
-    <h2>Our Products</h2>
+    <div class="products-heading">
+        <span class="section-tag">OUR COLLECTION</span>
+        <h1>Discover Our Products</h1>
+        <p>Quality craftsmanship made for your everyday needs.</p>
+        <div class="heading-line"></div>
+    </div>
 
     <div class="product-container">
 
@@ -13,62 +20,76 @@
 
         <div class="product-card">
 
-            {% if product.image %}
-                <img src="{{ product.image.url }}"
-                     alt="{{ product.name }}">
-            {% endif %}
-
-            <h3>{{ product.name }}</h3>
-
-            <p>{{ product.description }}</p>
-
-            <h4>₹{{ product.price }}</h4>
-
-            <p>
-                {% if product.stock > 0 %}
-                    Available Stock: {{ product.stock }}
+            <div class="product-image">
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
                 {% else %}
-                    Out of Stock
+                    <div class="no-product-image">KitchenCraft</div>
                 {% endif %}
-            </p>
 
-            <!-- VIEW DETAILS -->
-            <a href="{% url 'product_details' product.id %}"
-               class="product-view-btn">
-                View Details
-            </a>
+                {% if product.stock > 0 %}
+                    <span class="stock-badge">Available</span>
+                {% else %}
+                    <span class="stock-badge out-stock">Out of Stock</span>
+                {% endif %}
+            </div>
 
-            <!-- ADD TO CART -->
-            {% if product.stock > 0 %}
-                <a href="{% url 'add_to_cart' product.id %}"
-                   class="product-cart-btn">
-                    Add to Cart
-                </a>
-            {% endif %}
+            <div class="product-info">
 
-            <!-- CUSTOMIZE -->
-            <a href="{% url 'custom_request' product.id %}"
-               class="product-custom-btn">
-                Customize Product
-            </a>
+                <h3>{{ product.name }}</h3>
 
-            <!-- THREE SEPARATE BUTTONS -->
-            <div class="product-extra-buttons">
+                <p class="product-description">
+                    {{ product.description }}
+                </p>
 
-                <a href="{% url 'product_details' product.id %}#care-guide"
-                   class="extra-btn">
-                    Product Care
-                </a>
+                <div class="product-price">₹{{ product.price }}</div>
 
-                <a href="{% url 'product_details' product.id %}#customer-reviews"
-                   class="extra-btn">
-                    Reviews
-                </a>
+                <p class="stock-info">
+                    {% if product.stock > 0 %}
+                        Available Stock: {{ product.stock }}
+                    {% else %}
+                        Currently unavailable
+                    {% endif %}
+                </p>
 
-                <a href="{% url 'spare_parts_request' product.id %}"
-                   class="extra-btn">
-                    Spare Parts
-                </a>
+                <div class="main-product-buttons">
+
+                    <a href="{% url 'product_details' product.id %}"
+                       class="product-view-btn">
+                        View Details
+                    </a>
+
+                    {% if product.stock > 0 %}
+                    <a href="{% url 'add_to_cart' product.id %}"
+                       class="product-cart-btn">
+                        Add to Cart
+                    </a>
+                    {% endif %}
+
+                    <a href="{% url 'custom_request' product.id %}"
+                       class="product-custom-btn">
+                        Customize Product
+                    </a>
+
+                </div>
+
+                <div class="product-extra-buttons">
+
+                    <a href="{% url 'product_details' product.id %}#care-guide">
+                        Product Care
+                    </a>
+
+                    <a href="{% url 'product_details' product.id %}#customer-reviews">
+                        Reviews
+                    </a>
+
+                    <a href="{% url 'spare_parts_request' product.id %}">
+                        Spare Parts
+                    </a>
+                    <a href="{% url 'add_wishlist' product.id %}" class="wishlist-btn">
+                        ♡ Add to Wishlist
+                    </a>
+                </div>
 
             </div>
 
@@ -76,7 +97,10 @@
 
         {% empty %}
 
-        <p>No products available.</p>
+        <div class="empty-products">
+            <h3>No Products Available</h3>
+            <p>Please check again later.</p>
+        </div>
 
         {% endfor %}
 

@@ -259,7 +259,8 @@ def add_wishlist(request, id):
     )
 
     messages.success(request, 'Added to wishlist!')
-    return redirect('product')
+
+    return redirect('wishlist')
 
 
 # WISHLIST PAGE
